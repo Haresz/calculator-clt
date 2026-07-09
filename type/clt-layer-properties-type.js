@@ -12,20 +12,20 @@ class CLTLayerPropertiesType {
     }
 
     /**
-     * Calculates the area of the layer based on its effective width and height.
+     * Calculates the area of the layer based on its effective width and thickness.
      * @returns {number} Area of the layer.
      */
     getArea() {
-        return this.effectiveWidth * this.layer.height;
+        return this.effectiveWidth * this.layer.thickness;
     }
 
     /**
-     * Calculates the local inertia of the layer based on its effective width and height.
+     * Calculates the local inertia of the layer based on its effective width and thickness.
      * @returns {number} Local inertia of the layer. 
      * I = (b_eff * thickness^3) / 12
      */
     getLocalInertia() {
-        return (this.effectiveWidth * Math.pow(this.layer.height, 3)) / 12;
+        return (this.effectiveWidth * Math.pow(this.layer.thickness, 3)) / 12;
     }
 
     /**
