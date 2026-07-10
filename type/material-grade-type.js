@@ -23,8 +23,7 @@ export class MaterialGrade {
     static getStandardGrades(gradeName) {
         const gradeDatas = {
             "MGP10": new MaterialGrade("MGP10", 1100, 110, 687.5, 62.5),
-            // "MGP10": new MaterialGrade("MGP10", 10000, 333, 670, 67),
-            "MGP12": new MaterialGrade("MGP12", 12000, 400, 800, 80),
+            "MGP12": new MaterialGrade("MGP12", 1100, 110, 687.5, 62.5),
         }
 
         if (!gradeDatas[gradeName]) {
