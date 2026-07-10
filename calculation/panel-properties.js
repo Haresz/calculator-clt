@@ -18,9 +18,69 @@ export class PanelProperties {
 
 export class ShearAnalogyMethod extends PanelProperties {
     calculate(cltLayup) {
-        for (let layer of cltLayup.getLayers()) {
+        const b_eff = 1000;
+        const layerProps = [];
+        const totalThickness = cltLayup.getTotalThickness();
 
+        let accumulatedThicknessFromTop = 0;
+
+        for (let layer of cltLayup.layers) {
+            const yFromTop = accumulatedThicknessFromTop + (layer.thickness / 2);
+            const yCenter = totalThickness - yFromTop;
+
+            const props = new CLTLayerPropertiesType(layer, yCenter, b_eff);
+            layerProps.push(props);
+
+            accumulatedThicknessFromTop += layer.thickness;
         }
+
+        let sumEAy = 0;
+        let sumEA = 0;
+
+        layerProps.forEach((lp) => {
+            const E_i = lp.getE();
+            const A_i = lp.getArea();
+            const y_i = lp.yCenter;
+
+            sumEAy += E_i * A_i * y_i;
+            sumEA += E_i * A_i;
+        });
+
+        // Calculate the global neutral axis (y_NA)
+        const yNa = sumEAy / sumEA;
+
+        // Calculate the effective flexural stiffness (EI_eff) of the panel
+        let B_A = 0; // Total Kekakuan Murni
+        let B_B = 0; // Total Efek Tuas (Steiner)
+        let EI_eff = 0; // Total Kekakuan Lentur Panel
+
+        layerProps.forEach((lp) => {
+            const E_i = lp.getE();
+            const A_i = lp.getArea();
+            const I_local = lp.getLocalInertia();
+
+            lp.a_i = Math.abs(lp.yCenter - yNa);
+
+            // Pelat A: E_i * I_local
+            const pelatA = E_i * I_local;
+
+            // Pelat B: E_i * A_i * a_i^2
+            const pelatB = E_i * A_i * Math.pow(lp.a_i, 2);
+
+            lp.layer_EI = pelatA + pelatB;
+
+            B_A += pelatA;
+            B_B += pelatB;
+            EI_eff += lp.layer_EI;
+        });
+
+        return {
+            layers: layerProps,
+            globalNeutralAxis: yNa,
+            pelatA: B_A,
+            pelatB: B_B,
+            effectiveFlexuralStiffness: EI_eff
+        };
     }
 }
 
