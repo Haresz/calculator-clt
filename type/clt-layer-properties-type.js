@@ -1,4 +1,4 @@
-class CLTLayerPropertiesType {
+export class CLTLayerPropertiesType {
     /**
      * Create structure for layer properties
      * @param {CLTLayerType} layer 

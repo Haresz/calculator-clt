@@ -1,3 +1,4 @@
+import { CLTLayerPropertiesType } from '../type/clt-layer-properties-type.js';
 /**
  * Class Panel Properties is used to calculate the properties of panel CLT Layup.
  * Panel properties can calculate
@@ -9,13 +10,13 @@
  */
 
 // Base class for panel properties
-class PanelProperties {
+export class PanelProperties {
     calculate(cltLayup) {
         throw new Error('calculate method must be implemented by subclasses');
     }
 }
 
-class ShearAnalogyMethod extends PanelProperties {
+export class ShearAnalogyMethod extends PanelProperties {
     calculate(cltLayup) {
         for (let layer of cltLayup.getLayers()) {
 
@@ -23,7 +24,7 @@ class ShearAnalogyMethod extends PanelProperties {
     }
 }
 
-class GammaMethod extends PanelProperties {
+export class GammaMethod extends PanelProperties {
     /**
      * 
      * @param {CLTLayupType} cltLayup 

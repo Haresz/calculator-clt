@@ -1,4 +1,5 @@
-class CLTLayupType {
+import { CLTLayerType } from './clt-layer-type.js';
+export class CLTLayupType {
     constructor() {
         this.name = 'CLT Layup';
         /**

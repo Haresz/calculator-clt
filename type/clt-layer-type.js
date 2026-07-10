@@ -1,4 +1,4 @@
-class CLTLayerType {
+export class CLTLayerType {
     /**
      * Creates a new CLT layer type.
      * @param {MaterialGrade} material 
