@@ -44,7 +44,6 @@ export class CalculatorService {
             result = calculator.calculate(panel, spanMm);
         } else {
             if (!CalculatorService.isSymmetric(panel)) {
-                alert("Calculation blocked: Layup must be symmetric for Shear Analogy.");
                 return null;
             }
             const calculator = new ShearAnalogyMethod();

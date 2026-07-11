@@ -12,6 +12,7 @@ const analyticalMethodSelect = document.getElementById('analyticalMethod');
 const gammaColumns = document.querySelectorAll('.gamma-col');
 const gammaWarning = document.getElementById('gammaWarning');
 const settingsForm = document.getElementById('settingsForm');
+const validationModal = new bootstrap.Modal(document.getElementById('validationModal'));
 
 // Inisialisasi UI (Bootstrap Collapse)
 const customGradeBsCollapse = new bootstrap.Collapse(customGradeCollapseEl, { toggle: false });
@@ -147,7 +148,10 @@ calculateBtn.addEventListener('click', () => {
 
         // send data to CalculatorService for processing
         const result = CalculatorService.execute(inputData);
-        if (!result) return;
+        if (!result) {
+            validationModal.show();
+            return;
+        }
 
         //show dashboard
         resultsDashboard.classList.remove('d-none');
@@ -181,8 +185,9 @@ calculateBtn.addEventListener('click', () => {
         setTimeout(() => heroCard.style.transform = 'scale(1)', 150);
 
     } catch (error) {
-        console.error("Terjadi kesalahan kalkulasi:", error);
-        alert("Gagal melakukan kalkulasi. Cek console log untuk detailnya.");
+        console.error("Calculation error:", error);
+        resultsDashboard.classList.add('stale-state');
+        validationModal.show();
     }
 });
 
