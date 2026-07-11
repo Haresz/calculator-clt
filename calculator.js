@@ -43,10 +43,29 @@ export class CalculatorService {
             const calculator = new GammaMethod();
             result = calculator.calculate(panel, spanMm);
         } else {
+            if (!CalculatorService.isSymmetric(panel)) {
+                alert("Calculation blocked: Layup must be symmetric for Shear Analogy.");
+                return null;
+            }
             const calculator = new ShearAnalogyMethod();
             result = calculator.calculate(panel);
         }
 
         return result;
+    }
+
+    static isSymmetric(layup) {
+        const layers = layup.layers;
+        const n = layers.length;
+        for (let i = 0; i < Math.floor(n / 2); i++) {
+            const top = layers[i];
+            const bottom = layers[n - 1 - i];
+            if (top.material.name !== bottom.material.name ||
+                top.angle !== bottom.angle ||
+                top.thickness !== bottom.thickness) {
+                return false;
+            }
+        }
+        return true;
     }
 }

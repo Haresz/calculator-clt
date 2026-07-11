@@ -177,7 +177,10 @@
                                 </div>
                                 <div class="col-md-6">
                                     <label class="form-label">Total Layers</label>
-                                    <input type="number" class="form-control" id="totalLayers" value="5" min="1" max="21">
+                                    <select class="form-select" id="totalLayers">
+                                        <option value="3">3</option>
+                                        <option value="5" selected>5</option>
+                                    </select>
                                     <div id="gammaWarning" class="form-text text-warning d-none">
                                         Warning: The Gamma method decreases in accuracy for panels exceeding 7 layers.
                                     </div>

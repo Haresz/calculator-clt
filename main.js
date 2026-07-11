@@ -31,19 +31,29 @@ function updateGammaVisibility() {
         col.classList.toggle('d-none', !isGamma);
     });
 }
-analyticalMethodSelect.addEventListener('change', updateGammaVisibility);
+analyticalMethodSelect.addEventListener('change', () => {
+    updateGammaVisibility();
+    updateLayerOptions();
+});
 
-function checkGammaWarning() {
-    const isGamma = analyticalMethodSelect.value === 'gamma';
-    const layers = parseInt(totalLayersInput.value) || 0;
-    if (isGamma && layers > 7) {
-        gammaWarning.classList.remove('d-none');
+function updateLayerOptions() {
+    const method = analyticalMethodSelect.value;
+    const options = method === 'gamma' ? [3, 5] : [3, 5, 7, 9];
+    const currentVal = parseInt(totalLayersInput.value);
+    totalLayersInput.innerHTML = '';
+    options.forEach(val => {
+        const opt = document.createElement('option');
+        opt.value = val;
+        opt.textContent = val;
+        totalLayersInput.appendChild(opt);
+    });
+    if (options.includes(currentVal)) {
+        totalLayersInput.value = currentVal;
     } else {
-        gammaWarning.classList.add('d-none');
+        totalLayersInput.value = options[0];
     }
+    renderLayers();
 }
-analyticalMethodSelect.addEventListener('change', checkGammaWarning);
-totalLayersInput.addEventListener('input', checkGammaWarning);
 
 //Render Layer Form 
 function renderLayers() {
@@ -138,6 +148,7 @@ calculateBtn.addEventListener('click', () => {
 
         // send data to CalculatorService for processing
         const result = CalculatorService.execute(inputData);
+        if (!result) return;
 
         //show dashboard
         resultsDashboard.classList.remove('d-none');
@@ -179,5 +190,4 @@ calculateBtn.addEventListener('click', () => {
 document.addEventListener('DOMContentLoaded', () => {
     renderLayers();
     updateGammaVisibility();
-    checkGammaWarning();
 });

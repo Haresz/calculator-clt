@@ -1,4 +1,5 @@
 import { CLTLayerPropertiesType } from '../type/clt-layer-properties-type.js';
+import { PanelPropertiesType } from '../type/panel-properties-type.js';
 /**
  * Class Panel Properties is used to calculate the properties of panel CLT Layup.
  * Panel properties can calculate
@@ -74,13 +75,13 @@ export class ShearAnalogyMethod extends PanelProperties {
             EI_eff += lp.layer_EI;
         });
 
-        return {
-            layers: layerProps,
-            globalNeutralAxis: yNa,
-            pelatA: B_A,
-            pelatB: B_B,
-            effectiveFlexuralStiffness: EI_eff
-        };
+        const result = new PanelPropertiesType();
+        result.layers = layerProps;
+        result.globalNeutralAxis = yNa;
+        result.effectiveFlexuralStiffness = EI_eff;
+        result.pelatA = B_A;
+        result.pelatB = B_B;
+        return result;
     }
 }
 
@@ -161,6 +162,8 @@ export class GammaMethod extends PanelProperties {
         const yNa = sumGammaEAy / sumGammaEA; // Neutral axis position
 
         let EI_eff = 0;
+        let B_A = 0; // Pelat A
+        let B_B = 0; // Pelat B
 
         layerProps.forEach((lp) => {
             const E_i = lp.getE();
@@ -174,14 +177,18 @@ export class GammaMethod extends PanelProperties {
             const _layer_EI = (E_i * I_i) + (gamma * E_i * A_i * Math.pow(lp.a_i, 2));
             lp.layer_EI = _layer_EI;
 
+            B_A += E_i * I_i;
+            B_B += gamma * E_i * A_i * Math.pow(lp.a_i, 2);
             EI_eff += _layer_EI;
         });
 
-        return {
-            layers: layerProps,
-            globalNeutralAxis: yNa,
-            effectiveFlexuralStiffness: EI_eff
-        };
+        const result = new PanelPropertiesType();
+        result.layers = layerProps;
+        result.globalNeutralAxis = yNa;
+        result.effectiveFlexuralStiffness = EI_eff;
+        result.pelatA = B_A;
+        result.pelatB = B_B;
+        return result;
     }
 }
 
