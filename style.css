@@ -1,0 +1,139 @@
+ body {
+     font-family: 'Inter', system-ui, sans-serif;
+     background-color: #f8f9fa;
+     padding-top: 2rem;
+     padding-bottom: 2rem;
+     color: #212529;
+ }
+
+ .card {
+     border: none;
+     border-radius: 0.75rem;
+     box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+     transition: box-shadow 0.2s ease, transform 0.2s ease;
+ }
+
+ /* Efek 3D Flat saat hover */
+ .card:hover {
+     box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.04);
+     transform: translateY(-2px);
+ }
+
+ .card-header {
+     background-color: #fff;
+     border-bottom: 1px solid #f1f3f5;
+     font-weight: 600;
+     padding: 1rem 1.25rem;
+     border-top-left-radius: 0.75rem !important;
+     border-top-right-radius: 0.75rem !important;
+ }
+
+ .hero-ei {
+     font-size: 2.25rem;
+     font-weight: 700;
+     color: #0d6efd;
+     letter-spacing: -0.5px;
+ }
+
+ @media (min-width: 992px) {
+     .hero-ei {
+         font-size: 2.75rem;
+     }
+ }
+
+ .layer-card {
+     border-left: 4px solid #0d6efd !important;
+     border-radius: 0.5rem !important;
+     transform: none !important;
+     /* Nonaktifkan hover lift di dalam list */
+ }
+
+ .layer-card:hover {
+     box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+     /* Shadow lebih halus untuk child card */
+ }
+
+ .layer-card .card-body {
+     padding: 1.25rem;
+ }
+
+ /* Membatasi tinggi layer builder agar UI tidak pecah saat layer > 10 */
+ #layerBuilder {
+     max-height: 550px;
+     overflow-y: auto;
+     padding-right: 0.5rem;
+ }
+
+ /* Custom Scrollbar minimalis */
+ #layerBuilder::-webkit-scrollbar {
+     width: 6px;
+ }
+
+ #layerBuilder::-webkit-scrollbar-track {
+     background: #f1f1f1;
+     border-radius: 4px;
+ }
+
+ #layerBuilder::-webkit-scrollbar-thumb {
+     background: #c1c1c1;
+     border-radius: 4px;
+ }
+
+ #layerBuilder::-webkit-scrollbar-thumb:hover {
+     background: #a8a8a8;
+ }
+
+ .form-label {
+     font-weight: 500;
+     font-size: 0.875rem;
+     margin-bottom: 0.35rem;
+ }
+
+ .form-control,
+ .form-select {
+     border-radius: 0.5rem;
+     border-color: #dee2e6;
+ }
+
+ .form-control:focus,
+ .form-select:focus {
+     box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.15);
+ }
+
+ /* Tombol dengan sensasi taktil 3D */
+ .btn-primary {
+     border-radius: 0.5rem;
+     font-weight: 600;
+     box-shadow: 0 4px 0 #0a58ca;
+     /* Efek tebal di bawah tombol */
+     transition: all 0.1s ease;
+ }
+
+ .btn-primary:hover {
+     box-shadow: 0 4px 0 #084298;
+     transform: translateY(0);
+ }
+
+ .btn-primary:active {
+     box-shadow: 0 0 0 #084298;
+     /* Shadow hilang saat ditekan */
+     transform: translateY(4px);
+     /* Turun seperti tombol fisik */
+ }
+
+ .table> :not(caption)>*>* {
+     padding: 0.75rem 1rem;
+ }
+
+ .sticky-dashboard {
+     position: sticky;
+     top: 2rem;
+     z-index: 10;
+ }
+
+ .stale-state {
+     opacity: 0.6;
+     filter: grayscale(50%);
+     transition: all 0.3s ease;
+     box-shadow: none !important;
+ }

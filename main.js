@@ -32,7 +32,6 @@ function updateGammaVisibility() {
     });
 }
 analyticalMethodSelect.addEventListener('change', () => {
-    updateGammaVisibility();
     updateLayerOptions();
 });
 
